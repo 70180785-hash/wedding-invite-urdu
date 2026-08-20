@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دعوت نامہ شادی | علی حیدر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+  --black:        #000000;
+  --black-rich:   #090909;
+  --black-card:   #0f0f0f;
+  --black-soft:   #141414;
+  --black-border: #1e1e1e;
+  --gold:         #d4af37;
+  --gold-light:   #f0c84a;
+  --gold-pale:    #f5e9b0;
+  --gold-dark:    #9a7a0a;
+  --gold-grad:    linear-gradient(135deg, #f5e9b0 0%, #f0c84a 40%, #d4af37 70%, #9a7a0a 100%);
+  --gold-text:    linear-gradient(135deg, #ffe87a 0%, #f0c040 45%, #d4af37 75%, #b89020 100%);
+  --white:        #ffffff;
+  --off-white:    #f5f0e8;
+  --muted:        #888070;
+  --font-urdu:    'Noto Nastaliq Urdu', serif;
+  --font-sans:    'Montserrat', sans-serif;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--black-rich);
+  color: var(--white);
+  font-family: var(--font-urdu);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ══════════════════════════════════════
+   TWO-PANEL DOOR OPENING
+══════════════════════════════════════ */
+#gate {
+  position: fixed; inset: 0;
+  z-index: 9999;
+  pointer-events: auto;
+}
+/* Right panel (Left in RTL structure context) */
+#gate-left {
+  position: absolute;
+  top: 0; left: 0;
+  width: 50%; height: 100%;
+  background: var(--black-card);
+  overflow: hidden;
+  transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1);
+  transform-origin: left center;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.8);
+  border-right: 1px solid rgba(212,175,55,0.15);
+}
+/* Left panel */
+#gate-right {
+  position: absolute;
+  top: 0; right: 0;
+  width: 50%; height: 100%;
+  background: var(--black-card);
+  overflow: hidden;
+  transition: transform 1.3s cubic-bezier(0.76, 0, 0.24, 1);
+  transform-origin: right center;
+  box-shadow: -4px 0 30px rgba(0,0,0,0.8);
+  border-left: 1px solid rgba(212,175,55,0.15);
+}
+#gate.open #gate-left  { transform: translateX(-100%); }
+#gate.open #gate-right { transform: translateX(100%); }
+#gate.gone { display: none; }
+
+.panel-left-inner, .panel-right-inner {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 20px 16px;
+  position: relative;
+  background: var(--black-card);
+}
+.panel-floral-left, .panel-floral-right {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.door-seal {
+  width: 100px; height: 100px;
+  background: radial-gradient(circle at 38% 35%, #ffe980 0%, #d4af37 45%, #9a7a0a 80%, #4a3800 100%);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  border: 3px solid #7a5e00;
+  box-shadow: 0 0 0 8px rgba(212,175,55,0.09), 0 12px 30px rgba(0,0,0,0.85);
+  transition: transform .3s, box-shadow .3s;
+  position: relative;
+  z-index: 5;
+}
+.door-seal:hover { transform: scale(1.08); }
+.door-seal span {
+  font-family: var(--font-urdu);
+  font-size: 1.2rem; font-weight: 700;
+  color: #1a1000; z-index:1;
+}
+
+.tap-label {
+  font-family: var(--font-urdu);
+  font-size: clamp(1.2rem, 3.5vw, 1.8rem);
+  color: var(--gold);
+  position: relative; z-index: 5;
+  animation: breathe 2.5s ease-in-out infinite;
+  writing-mode: vertical-rl;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+.wedding-day-label {
+  font-family: var(--font-urdu);
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  color: var(--off-white);
+  position: relative; z-index: 5;
+  writing-mode: vertical-rl;
+  opacity: 0.7;
+}
+
+#scroll-btn {
+  position: fixed; bottom: 28px; left: 24px;
+  width: 46px; height: 46px;
+  background: var(--gold-grad);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 500;
+  box-shadow: 0 4px 18px rgba(212,175,55,0.35);
+  border: none;
+  opacity: 0; pointer-events:none;
+  transition: opacity .5s, transform .2s;
+}
+#scroll-btn.show { opacity:1; pointer-events:auto; }
+#scroll-btn:hover { transform: scale(1.1); }
+#scroll-btn i { color:#000; font-size:1rem; }
+
+#pcv { position:fixed; top:0;left:0;width:100%;height:100%; z-index:0; pointer-events:none; }
+.grid-bg { position:fixed; inset:0; z-index:1; pointer-events:none; background-image: linear-gradient(rgba(212,175,55,0.025) 1px, transparent 1px), linear-gradient(90deg,rgba(212,175,55,0.025) 1px, transparent 1px); background-size:55px 55px; }
+.vignette { position:fixed; inset:0; z-index:2; pointer-events:none; background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.8) 100%); }
+
+#main { opacity:0; transition: opacity .9s ease; }
+#main.show { opacity:1; }
+section { position:relative; z-index:10; }
+
+.hero {
+  min-height: 100vh;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding: 60px 24px 100px;
+  background: linear-gradient(180deg, #000 0%, #0a0a0a 100%);
+}
+.hero-eyebrow { font-size:.9rem; color:var(--muted); margin-bottom:18px; line-height:2; }
+.hero-names {
+  font-family: var(--font-urdu);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  line-height:1.6;
+  background: var(--gold-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation: shimmer 5s linear infinite;
+  background-size:200% auto;
+}
+.hero-parent { font-size:.9rem; color:var(--muted); margin-top:10px; line-height:2; }
+.scroll-hint { margin-top:44px; font-size:.8rem; color:var(--muted); animation: bounce 2s ease-in-out infinite; }
+
+.div-row { display:flex; align-items:center; gap:10px; margin:28px auto; width:220px; }
+.div-line { flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+.div-gem  { color:var(--gold); font-size:.55rem; }
+
+.blessings-strip { background:var(--black-soft); border-top:1px solid var(--black-border); border-bottom:1px solid var(--black-border); padding:52px 24px; text-align:center; }
+.blessings-strip h2 { font-family:var(--font-urdu); font-size:clamp(1.6rem,5vw,2.4rem); color:var(--gold); margin-bottom:28px; line-height:1.8; }
+.parents-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; max-width:480px; margin:0 auto; }
+.parent-box { padding:22px 16px; background:var(--black-card); }
+.parent-box:first-child { border-left:1px solid var(--black-border); }
+.parent-label { font-size:.75rem; color:var(--muted); margin-bottom:8px; }
+.parent-name  { font-family:var(--font-urdu); font-size:1.2rem; font-weight:600; color:var(--off-white); line-height:1.8; }
+
+.events-header { text-align:center; padding:70px 24px 20px; background:var(--black-rich); }
+.events-header .sec-eyebrow { font-size:.8rem; color:var(--muted); }
+.events-header h2 { font-family:var(--font-urdu); font-size:clamp(2rem,6vw,3rem); color:var(--gold); margin-top:4px; line-height:1.8; }
+.events-header p  { color:var(--muted); font-size:1rem; max-width:360px; margin:10px auto 0; line-height:1.8; }
+
+.event-section { padding:40px 20px 60px; background:var(--black-rich); display:flex; flex-direction:column; align-items:center; }
+.event-card { width:100%; max-width:400px; background:var(--black-card); border:1px solid var(--black-border); overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,0.8); }
+.card-art { width:100%; aspect-ratio:3/2; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+.card-art-mehandi { background: radial-gradient(ellipse at 50% 80%, #1a3a1a 0%, #0a1f0a 60%, #050f05 100%); }
+.card-art-barat   { background: radial-gradient(ellipse at 50% 80%, #1a1505 0%, #0f0d02 60%, #060500 100%); }
+.card-art-walima  { background: radial-gradient(ellipse at 50% 80%, #050a1a 0%, #020614 60%, #010308 100%); }
+.art-svg { width:90%; max-width:300px; }
+.card-body { padding:26px 24px 30px; text-align:center; }
+.card-event-script { font-family:var(--font-urdu); font-size:1.3rem; color:var(--gold); line-height:1.6; }
+.card-event-title  { font-family:var(--font-urdu); font-size:1.8rem; font-weight:700; margin:4px 0 0; background:var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.8; }
+.card-divider { width:50px; height:1px; background:var(--gold-grad); margin:16px auto; }
+.card-date-row { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:12px; }
+.card-day { font-family:var(--font-sans); font-size:2.8rem; font-weight:700; line-height:1; background:var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.card-date-right { text-align:right; }
+.card-month { font-size:.85rem; color:var(--gold); }
+.card-year  { font-size:.75rem; color:var(--muted); margin-top:2px; }
+.card-times { font-size:.9rem; color:var(--muted); margin:10px 0 18px; line-height:1.8; }
+.card-times span { color:var(--gold-light); }
+.venue-lbl { font-size:.85rem; color:var(--muted); margin-bottom:8px; line-height:1.8; }
+.map-btn {
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--gold-grad); color:#000 !important; text-decoration:none;
+  font-family:var(--font-urdu); font-size:.85rem; font-weight:600;
+  padding:8px 22px; margin-top: 10px;
+  transition:transform .25s, box-shadow .25s; box-shadow:0 4px 18px rgba(212,175,55,0.22);
+  border-radius: 4px;
+}
+.map-btn:hover { transform:translateY(-2px); box-shadow:0 8px 26px rgba(212,175,55,0.4); }
+
+.rsvp-section { background:var(--black-soft); border-top:1px solid var(--black-border); padding:60px 24px; text-align:center; }
+.rsvp-section h2 { font-family:var(--font-urdu); font-size:clamp(1.8rem,6vw,2.6rem); color:var(--gold); line-height:1.8; }
+.rsvp-section p  { color:var(--muted); margin-top:6px; font-size:1rem; }
+.rsvp-form { max-width:400px; margin:36px auto 0; display:flex; flex-direction:column; gap:14px; }
+.rsvp-input { background:var(--black-card); border:1px solid var(--black-border); color:var(--white); font-family:var(--font-urdu); font-size:.9rem; padding:12px 18px; outline:none; transition:border-color .3s; text-align: right; }
+.rsvp-input:focus { border-color:rgba(212,175,55,0.5); }
+.rsvp-choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.rsvp-btn { padding:10px 10px; border:1px solid var(--black-border); background:var(--black-card); color:var(--muted); font-family:var(--font-urdu); font-size:.85rem; cursor:pointer; transition:all .3s; border-radius: 4px; }
+.rsvp-btn:hover,.rsvp-btn.selected-yes { background:var(--gold-grad); color:#000; font-weight:600; border-color:transparent; }
+.rsvp-btn.selected-no { background:var(--black-border); color:var(--muted); }
+
+.note-section { background:var(--black-rich); border-top:1px solid var(--black-border); padding:60px 24px; text-align:center; }
+.note-section h2 { font-family:var(--font-urdu); font-size:clamp(1.8rem,6vw,2.6rem); color:var(--gold); line-height:1.8; }
+.note-section p  { color:var(--muted); margin-top:6px; font-size:1rem; }
+.note-wrap { max-width:400px; margin:32px auto 0; }
+.note-textarea { width:100%; min-height:110px; resize:vertical; background:var(--black-card); border:1px solid var(--black-border); color:var(--white); font-family:var(--font-urdu); font-size:1rem; padding:16px 18px; outline:none; transition:border-color .3s; text-align: right; }
+.note-textarea:focus { border-color:rgba(212,175,55,0.45); }
+.note-submit { margin-top:14px; background:var(--gold-grad); border:none; cursor:pointer; font-family:var(--font-urdu); font-size:.85rem; font-weight:600; color:#000; padding:10px 30px; transition:transform .25s, box-shadow .25s; border-radius: 4px; }
+.note-submit:hover { transform:translateY(-2px); }
+.note-sent { display:none; color:var(--gold); font-family:var(--font-urdu); margin-top:16px; }
+
+.footer { background:var(--black-soft); border-top:1px solid var(--black-border); padding:64px 24px 48px; text-align:center; position:relative; overflow:hidden; }
+.footer h2 { font-family:var(--font-urdu); font-size:clamp(2rem,7vw,3.2rem); background:var(--gold-text); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1.8; }
+.footer-msg { color:var(--muted); font-size:1rem; line-height:1.9; max-width:320px; margin:16px auto 0; }
+.footer-sig { font-family:var(--font-urdu); font-size:1.1rem; color:var(--gold); margin-top:32px; }
+.footer-small { font-size:.75rem; color:rgba(136,128,112,.4); margin-top:24px; }
+
+@keyframes breathe { 0%,100%{opacity:.5;transform:scale(.97)} 50%{opacity:1;transform:scale(1.03)} }
+@keyframes shimmer  { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes bounce   { 0%,100%{transform:translateY(0)} 50%{transform:translateY(6px)} }
+
+.reveal { opacity:0; transform:translateY(32px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+@media(max-width:420px){
+  .parents-grid{grid-template-columns:1fr;}
+  .parent-box:first-child{border-left:none;border-bottom:1px solid var(--black-border);}
+}
+</style>
+</head>
+<body>
+
+<canvas id="pcv"></canvas>
+<div class="grid-bg"></div>
+<div class="vignette"></div>
+
+<!-- TWO-PANEL DOOR GATE -->
+<div id="gate">
+  <div id="gate-left">
+    <div class="panel-left-inner">
+      <div class="door-seal" onclick="openGate()">
+        <span>علی حیدر</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="gate-right">
+    <div class="panel-right-inner">
+      <div style="position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:18px;">
+        <span class="tap-label">کھولنے کے لیے کلک کریں</span>
+        <span class="wedding-day-label">شادی کا دن</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCROLL BUTTON -->
+<button id="scroll-btn" onclick="scrollDown()">
+  <i class="fa-solid fa-chevron-down" id="scroll-icon"></i>
+</button>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-eyebrow">آپ کو باوقار تقریبِ شادی میں شرکت کی باادب دعوت دی جاتی ہے</p>
+    <div class="hero-names">
+      علی حیدر <br><span style="font-size: 2rem; color: var(--gold);">&amp;</span><br> دلہن
+    </div>
+    <p class="hero-parent">فرزند: ذوالفقار علی</p>
+    <div class="div-row"><div class="div-line"></div><span class="div-gem">◆</span><div class="div-line"></div></div>
+    <p style="font-size:.85rem;color:var(--muted);">اگست 2026</p>
+    <p class="scroll-hint" style="margin-top:44px"><i class="fa-solid fa-chevron-down" style="margin-left:6px"></i>نیچے سکرول کریں</p>
+  </section>
+
+  <!-- BLESSINGS -->
+  <section class="blessings-strip reveal">
+    <h2>والدین کی دعاؤں کے ساتھ</h2>
+    <div class="parents-grid">
+      <div class="parent-box">
+        <p class="parent-label">خاندانِ دولہا</p>
+        <p class="parent-name">ذوالفقار علی<br><span style="font-weight:300;font-size:.9rem;color:var(--muted);">اور اہلخانہ</span></p>
+      </div>
+      <div class="parent-box">
+        <p class="parent-label">خاندانِ دلہن</p>
+        <p class="parent-name">تمام اہلخانہ<br><span style="font-weight:300;font-size:.9rem;color:var(--muted);">کی جانب سے</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS HEADER -->
+  <section class="events-header reveal">
+    <p class="sec-eyebrow">تقاریب کا سلسلہ</p>
+    <h2>شادی کی تقاریب</h2>
+    <p>خوشی اور مسرت کے اس پرخلوص سفر میں آپ کی آمد ہمارے لیے باعثِ مسرت و افتخار ہوگی۔</p>
+  </section>
+
+  <!-- MEHANDI — 28 August -->
+  <section class="event-section reveal">
+    <div class="event-card">
+      <div class="card-art card-art-mehandi">
+        <svg class="art-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#051005"/>
+          <text x="150" y="110" text-anchor="middle" font-family="'Noto Nastaliq Urdu', serif" font-size="28" fill="#d4af37" opacity=".9">مہندی</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-event-script">تقریبِ</div>
+        <div class="card-event-title">مہندی</div>
+        <div class="card-divider"></div>
+        <div class="card-date-row">
+          <div class="card-day">28</div>
+          <div class="card-date-right">
+            <div class="card-month">اگست</div>
+            <div class="card-year">2026</div>
+          </div>
+        </div>
+        <p class="card-times">شام · <span>جاری رہے گی</span></p>
+        <p style="color:var(--muted);font-size:.9rem;max-width:260px;margin:0 auto 18px;line-height:1.8;">"رنگ، موسیقی اور حنا کی خوشبو سے سجی ایک حسین شام۔"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARAT — 29 August -->
+  <section class="event-section reveal" style="background:var(--black-soft)">
+    <div class="event-card">
+      <div class="card-art card-art-barat">
+        <svg class="art-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#0a0800"/>
+          <text x="150" y="115" text-anchor="middle" font-family="'Noto Nastaliq Urdu', serif" font-size="26" fill="#d4af37" opacity=".9">بارات</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-event-script">بموقع</div>
+        <div class="card-event-title">روزِ بارات</div>
+        <div class="card-divider"></div>
+        <div class="card-date-row">
+          <div class="card-day">29</div>
+          <div class="card-date-right">
+            <div class="card-month">اگست</div>
+            <div class="card-year">2026</div>
+          </div>
+        </div>
+        <p class="card-times">وقت: <span>شام 6:00 بجے</span></p>
+        <p class="venue-lbl"><i class="fa-solid fa-location-dot" style="color:var(--gold);margin-left:5px"></i>مقام: قصرِ شویز، پھول نگر۔</p>
+        <a href="https://maps.app.goo.gl/n4vsvP6qEwh623RK9?g_st=iw" target="_blank" class="map-btn">
+          <i class="fa-solid fa-map-pin"></i> راستہ دیکھیں
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WALIMA — 30 August -->
+  <section class="event-section reveal">
+    <div class="event-card">
+      <div class="card-art card-art-walima">
+        <svg class="art-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+          <rect width="300" height="200" fill="#010308"/>
+          <text x="150" y="112" text-anchor="middle" font-family="'Noto Nastaliq Urdu', serif" font-size="26" fill="#d4af37" opacity=".9">ولیمہ</text>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-event-script">دعوتِ</div>
+        <div class="card-event-title">ولیمہ</div>
+        <div class="card-divider"></div>
+        <div class="card-date-row">
+          <div class="card-day">30</div>
+          <div class="card-date-right">
+            <div class="card-month">اگست</div>
+            <div class="card-year">2026</div>
+          </div>
+        </div>
+        <p class="card-times">وقت: <span>دوپہر 12:00 بجے</span></p>
+        <p class="venue-lbl"><i class="fa-solid fa-location-dot" style="color:var(--gold);margin-left:5px"></i>مقام: خدیجہ میرج ہال، بالمقابل نئی غلہ منڈی، چُونیاں۔</p>
+        <a href="https://maps.app.goo.gl/DT253tJnt4G6xAvQ9?g_st=iw" target="_blank" class="map-btn">
+          <i class="fa-solid fa-map-location-dot"></i> راستہ دیکھیں
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp-section reveal">
+    <h2>اطلاعِ آمد</h2>
+    <p>کیا آپ ہماری خوشیوں میں شریک ہوں گے؟</p>
+    <div class="rsvp-form">
+      <input class="rsvp-input" type="text" placeholder="آپ کا نام" id="rsvp-name"/>
+      <input class="rsvp-input" type="text" placeholder="فون نمبر" id="rsvp-phone"/>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:4px;">شرکت کی تصدیق</p>
+      <div class="rsvp-choices">
+        <button class="rsvp-btn" id="btn-yes" onclick="selectRsvp('yes')"><i class="fa-solid fa-check" style="margin-left:6px"></i>جی ہاں، ضرور</button>
+        <button class="rsvp-btn" id="btn-no"  onclick="selectRsvp('no')">معذرت کے ساتھ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEAVE A NOTE -->
+  <section class="note-section reveal">
+    <h2>دعائیہ کلمات</h2>
+    <p>نئے جوڑے کے لیے اپنے نیک تمناؤں کا اظہار کریں</p>
+    <div class="note-wrap">
+      <textarea class="note-textarea" id="note-text" placeholder="اپنے خلوص بھرے پیغامات اور دعائیں یہاں لکھیں…" rows="4"></textarea>
+      <div style="text-align:left">
+        <button class="note-submit" onclick="sendNote()">ارسال کریں &nbsp;<i class="fa-solid fa-heart" style="font-size:.8rem"></i></button>
+      </div>
+      <p class="note-sent" id="note-sent">✦ &nbsp;آپ کی دعاؤں کا بہت شکریہ &nbsp;✦</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer reveal">
+    <div class="div-row" style="margin:0 auto 28px"><div class="div-line"></div><span class="div-gem">◆</span><div class="div-line"></div></div>
+    <h2>دعاؤں اور تمناؤں کے ساتھ</h2>
+    <p class="footer-msg">ہم اپنی زندگی کے اس نئے سفر کے آغاز پر آپ کی آمد اور دعاؤں کے منتظر ہیں۔</p>
+    <div class="div-row" style="margin:28px auto"><div class="div-line"></div><span class="div-gem">◆</span><div class="div-line"></div></div>
+    <p class="footer-sig">~ حیدر فیملی ~</p>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:8px;">تمام اہلخانہ کی جانب سے</p>
+    <p class="footer-small">اگست 2026 &nbsp;·&nbsp; علی حیدر</p>
+  </footer>
+
+</div>
+
+<script>
+/* PARTICLES */
+const cv = document.getElementById('pcv');
+const cx2 = cv.getContext('2d');
+let W, H, pts = [];
+function resize(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+function mkPt(){ return { x:Math.random()*W, y:H+5, vy:Math.random()*.45+.15, vx:(Math.random()-.5)*.2, r:Math.random()*1.5+.3, a:Math.random()*.4+.15, ph:Math.random()*Math.PI*2 }; }
+for(let i=0;i<70;i++){ const p=mkPt(); p.y=Math.random()*H; pts.push(p); }
+function drawPts(){
+  cx2.clearRect(0,0,W,H);
+  pts.forEach((p,i)=>{
+    p.ph+=.02; p.y-=p.vy; p.x+=p.vx;
+    const a=p.a*(0.7+0.3*Math.sin(p.ph));
+    cx2.beginPath(); cx2.arc(p.x,p.y,p.r,0,Math.PI*2);
+    cx2.fillStyle=`rgba(212,175,55,${a})`; cx2.fill();
+    if(p.y<-5) pts[i]=mkPt();
+  });
+  requestAnimationFrame(drawPts);
+}
+drawPts();
+
+/* GATE OPEN */
+function openGate(){
+  const gate = document.getElementById('gate');
+  gate.classList.add('open');
+  setTimeout(()=>{
+    document.getElementById('main').classList.add('show');
+    const btn = document.getElementById('scroll-btn');
+    btn.classList.add('show');
+    gate.classList.add('gone');
+  }, 1350);
+}
+
+/* SCROLL BUTTON */
+function scrollDown(){
+  if(window.scrollY < 100){
+    window.scrollBy({ top: window.innerHeight * .9, behavior:'smooth' });
+  } else {
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
+}
+window.addEventListener('scroll',()=>{
+  const icon = document.getElementById('scroll-icon');
+  if(icon) icon.className = window.scrollY > 100 ? 'fa-solid fa-chevron-up' : 'fa-solid fa-chevron-down';
+  const nearBottom = window.scrollY + window.innerHeight > document.body.scrollHeight - 140;
+  const btn = document.getElementById('scroll-btn');
+  btn.style.opacity = nearBottom ? '0' : '1';
+});
+
+/* RSVP */
+function selectRsvp(v){
+  document.getElementById('btn-yes').classList.toggle('selected-yes', v==='yes');
+  document.getElementById('btn-no').classList.toggle('selected-no', v==='no');
+}
+
+/* NOTE */
+function sendNote(){
+  const t = document.getElementById('note-text').value.trim();
+  if(!t) return;
+  document.getElementById('note-text').value='';
+  const msg = document.getElementById('note-sent');
+  msg.style.display='block';
+  setTimeout(()=> msg.style.display='none', 4000);
+}
+
+/* REVEAL ON SCROLL */
+const revEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+},{ threshold:.12 });
+revEls.forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
